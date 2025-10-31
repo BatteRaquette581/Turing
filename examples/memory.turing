@@ -1,0 +1,12 @@
+proc load_addr(i16 p_out, i16 addr) {
+    asm "load {addr}, C";
+    asm "load C, C";
+    asm "load {p_out}, D";
+    asm "save D, C";
+}
+
+proc save_addr(i16 p_addr, i16 value) {
+    asm "load {value}, C";
+    asm "load {p_addr}, D";
+    asm "save D, C";
+}

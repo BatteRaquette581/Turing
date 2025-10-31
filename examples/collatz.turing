@@ -1,0 +1,16 @@
+proc main() {
+    i16 n = 3;
+    while n > 1 {
+        /* output current n to the stack */
+        asm "load {n}, O";
+
+        /* this is prone to overflowing, but this is just an example */
+        if n & 1 == 0 {
+            /* note: bit shifting once to the right would be more efficient
+            than this, this is quite inefficient, but kept for readability */
+            n = n // 2;
+        } else {
+            n = 1 + n * 3;
+        }
+    }
+}

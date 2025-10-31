@@ -1,0 +1,46 @@
+include "examples/memory";
+
+proc insertion_sort(i16 p_array, i16 size) {
+    i16 i = 1;
+    while i < size {
+        i16 loop = true;
+        i16 j = i;
+        while loop {
+            i16 ai = (j - 1) * 2 + p_array;
+            i16 a = 0;
+            call load_addr(#a, ai);
+            i16 bi = j * 2 + p_array;
+            i16 b = 0;
+            call load_addr(#b, bi);
+            if a > b {
+                call save_addr(ai, b);
+                call save_addr(bi, a);
+            } else {
+                loop = false;
+            }
+            j = j - 1;
+            if j == 0 {
+                loop = false;
+            }
+        }
+        i = i + 1;
+    }
+}
+
+proc main() {
+    /* set the RAM viewer offset to 60000 (array's start),
+    and admire it being sorted in real time! */
+    asm "save 60000, 4";
+    asm "save 60002, 5";
+    asm "save 60004, 8";
+    asm "save 60006, 3";
+    asm "save 60008, 7";
+    asm "save 60010, 9";
+    asm "save 60012, 6";
+    asm "save 60014, 2";
+    asm "save 60016, 1";
+    
+    i16 p_array = 60000;
+    i16 size = 9;
+    call insertion_sort(p_array, size);
+}

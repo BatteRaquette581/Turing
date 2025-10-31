@@ -1,0 +1,7 @@
+/* notice that you don't include the .turing file extension */
+include "examples/include_module";
+
+proc main() {
+    i16 test = 8;
+    call foo(#test);
+}

@@ -1,0 +1,11 @@
+proc foo(i16 p_test) {
+    /* huge foot note: we store in C, because
+    our next asm statement has 1 variable
+    embedded into it, and its value will occupy
+    B (having 2 arguments will occupy B and C,
+    3 arguments (maximum) will occupy B, C, and D) */
+    asm "load {p_test}, C";
+    asm "load C, O";
+    asm "add O, 1, D";
+    asm "save C, D";
+}

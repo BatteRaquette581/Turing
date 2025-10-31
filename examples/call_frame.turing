@@ -1,0 +1,14 @@
+proc foo(i16 n) {
+    asm "load {n}, O";
+}
+
+proc main() {
+    i16 dummy_data = 1337; /* lives at 16384 */
+
+    asm "push 42"; /* first argument, lives at 16386 */
+    asm "push A"; /* push address of previous call frame */
+    asm "add IP, 3, B"; /* calculate return address */
+    asm "push B"; /* push return address */
+    asm "push 16386"; /* push new call frame address */
+    asm "jmp ffoo"; /* jump to callee */
+}

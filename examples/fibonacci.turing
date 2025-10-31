@@ -1,0 +1,14 @@
+proc main() {
+    i16 a = 0;
+    i16 b = 1;
+    i16 c = 1;
+    while true {
+        /* output current fibonacci number to the stack */
+        asm "load {a}, O";
+
+        /* this is prone to overflowing, but this is just an example */
+        c = a + b;
+        a = b;
+        b = c;
+    } 
+}

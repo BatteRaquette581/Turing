@@ -1,0 +1,7 @@
+- standard library
+- macros, preprocessor?
+- do while loop
+- comments in control flow stateùents
+- optimize integer literals
+- optimize removing add ..., ..., X; mov X, Y to add ..., ..., Y; etc.
+- option resolve jumps with address numbers instead of labels

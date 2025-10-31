@@ -1,0 +1,3 @@
+proc foo(i16 n) {
+    asm "load {n}, O";
+}
